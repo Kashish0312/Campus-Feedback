@@ -1,0 +1,10 @@
+SAMPLE STUDENT FEEDBACK RECORD
+================================
+Department  : Computer Engineering (fictional)
+Student ID  : DEMO-001 (dummy data — not a real student)
+Date        : 2026-11-25
+
+Feedback:
+"The computer lab was clean and the internet speed was good
+during my practical session today. The lab assistant helped
+me with the printer settings."

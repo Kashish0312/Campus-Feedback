@@ -1,0 +1,14 @@
+CAMPUS NOTICE — DEMO FILE
+==========================
+Fictional Department of Computer Engineering
+
+NOTICE NO: DEMO-2026-114
+
+Subject: Feedback portal now open
+
+This is a dummy notice file used only for a college cloud
+storage assignment. It contains no personal, student,
+financial or confidential information.
+
+All students are encouraged to submit feedback about campus
+facilities through the official campus feedback portal.

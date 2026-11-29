@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Campus feedback form for students.">
+    <title>Campus Feedback</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <h1>Campus Feedback</h1>
+            <p class="tagline">
+                Tell us what is working well and what could be improved.
+            </p>
+        </div>
+    </header>
+
+    <!-- ===================== MAIN CONTENT ==================== -->
+    <main class="container">
+
+        <!-- Introductory card above the form -->
+        <section class="intro-card">
+            <h2>Share your feedback</h2>
+            <p>
+                Use this form to comment on campus facilities, teaching, or student services.
+                Please complete all fields.
+            </p>
+        </section>
+
+        <!-- ==================== FEEDBACK FORM ==================== -->
+        <!-- 'novalidate' turns OFF the browser's default (plain-looking)
+             validation bubbles, so our own JavaScript validation with
+             styled, user-friendly error messages is used instead. -->
+        <section class="form-card">
+            <form id="feedbackForm" novalidate>
+
+                <!-- ---------- STUDENT NAME FIELD ---------- -->
+                <div class="form-group">
+                    <label for="studentName">Student Name <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        name="studentName"
+                        placeholder="e.g. Rahul Sharma"
+                        autocomplete="name"
+                        maxlength="50"
+                        required
+                    >
+        <!-- Validation messages are set by script.js. -->
+                    <p class="error-message" id="nameError" role="alert"></p>
+                </div>
+
+                <!-- ---------- EMAIL FIELD ---------- -->
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="e.g. rahul.sharma@college.edu"
+                        autocomplete="email"
+                        required
+                    >
+                    <p class="error-message" id="emailError" role="alert"></p>
+                </div>
+
+                <!-- ---------- FEEDBACK TEXTAREA ---------- -->
+                <div class="form-group">
+                    <label for="feedback">Your Feedback <span class="required">*</span></label>
+                    <textarea
+                        id="feedback"
+                        name="feedback"
+                        rows="6"
+                        maxlength="500"
+                        required
+                        placeholder="Write your feedback here (minimum 10 characters, maximum 500 characters)..."
+                    ></textarea>
+                    <!-- Live character counter (0/500), updated by JS -->
+                    <div class="counter-row">
+                        <p class="error-message" id="feedbackError" role="alert"></p>
+                        <p class="char-counter" id="charCounter">0 / 500 characters</p>
+                    </div>
+                </div>
+
+                <!-- ---------- BUTTONS ---------- -->
+                <div class="button-row">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Submit Feedback
+                    </button>
+                    <button type="reset" class="btn btn-secondary" id="resetBtn">
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- This section is shown after a valid submission. -->
+        <section class="result-card" id="successArea" aria-live="polite" hidden>
+            <h2 id="successTitle">Feedback submitted</h2>
+            <p id="successMessage" class="success-note"></p>
+
+            <h3>Submitted details</h3>
+            <dl class="result-list">
+                <dt>Student Name</dt>
+                <dd id="resultName"></dd>
+                <dt>Email</dt>
+                <dd id="resultEmail"></dd>
+                <dt>Feedback</dt>
+                <dd id="resultFeedback"></dd>
+                <dt>Submitted At</dt>
+                <dd id="resultTime"></dd>
+            </dl>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+/* ============================================================
+   CAMPUS FEEDBACK WEBSITE — style.css  (Assignment 2)
+   Subject : OS, Application & Cloud Security (CSSF4023P)
+   Purpose : Professional, responsive styling for the feedback
+             page. Pure CSS only — no frameworks, no external
+             dependencies, works offline.
+   ============================================================ */
+
+/* ---------- DESIGN TOKENS (CSS variables) ---------- */
+/* Defined once here so the colour scheme is easy to change */
+:root {
+    --primary: #1e5aa8;        /* main blue */
+    --primary-dark: #14406e;   /* dark blue for headings and buttons */
+    --primary-light: #eaf2fb;  /* very light blue background tint */
+    --success: #1d7a3e;        /* green for success messages */
+    --success-bg: #e6f6ec;     /* light green background */
+    --error: #c0392b;          /* red for validation errors */
+    --error-bg: #fdecea;       /* light red background */
+    --text: #23272f;           /* main body text colour */
+    --text-muted: #5a6270;     /* secondary text colour */
+    --border: #d3d9e0;         /* input border colour */
+    --card-bg: #ffffff;        /* card surfaces */
+    --page-bg: #f2f5f9;        /* overall page background */
+    --radius: 10px;            /* rounded corner size */
+    --shadow: 0 2px 10px rgba(20, 40, 80, 0.08);
+}
+
+/* ---------- GLOBAL RESET / BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   /* width/height include padding + border */
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+    background: var(--primary-dark);
+    color: #ffffff;
+    padding: 34px 20px;
+    text-align: center;
+}
+
+.site-header h1 {
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+}
+
+.tagline {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #dbe7f5;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------- LAYOUT ---------- */
+.container {
+    width: 100%;
+    max-width: 680px;          /* keeps the form readable on wide screens */
+    margin: 0 auto;
+    padding: 28px 18px 40px;
+}
+
+/* ---------- CARDS ---------- */
+.intro-card,
+.form-card,
+.result-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 26px;
+    margin-bottom: 24px;
+}
+
+.intro-card {
+    border-left: 5px solid var(--primary);
+}
+
+.intro-card h2 {
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.intro-card p {
+    color: var(--text-muted);
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--primary-dark);
+}
+
+.required {
+    color: var(--error);       /* red asterisk for mandatory fields */
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fbfdff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Green border while a field has valid content */
+input.valid,
+textarea.valid {
+    border-color: var(--success);
+}
+
+/* Red border while a field has invalid content (after user typed) */
+input.invalid,
+textarea.invalid {
+    border-color: var(--error);
+    background: #fff8f7;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.15);
+}
+
+textarea {
+    resize: vertical;          /* user may stretch vertically only */
+}
+
+/* ---------- VALIDATION / STATUS MESSAGES ---------- */
+.error-message {
+    color: var(--error);
+    background: var(--error-bg);
+    font-size: 0.88rem;
+    min-height: 1.2em;         /* reserves space so layout doesn't jump */
+    margin-top: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: none;             /* hidden until JS fills it */
+}
+
+.error-message.visible {
+    display: block;
+}
+
+/* Success banner shown inside the result card */
+.success-note {
+    color: var(--success);
+    background: var(--success-bg);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 10px 0 16px;
+}
+
+/* ---------- CHARACTER COUNTER ---------- */
+.counter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.char-counter {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    white-space: nowrap;       /* keeps "x / 500 characters" on one line */
+}
+
+.char-counter.over-limit {
+    color: var(--error);
+    font-weight: 700;
+}
+
+/* ---------- BUTTONS ---------- */
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.btn {
+    padding: 12px 26px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(20, 40, 80, 0.18);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #e8edf3;
+    color: var(--primary-dark);
+}
+
+/* ---------- RESULT CARD (success area) ---------- */
+.result-card {
+    border: 2px solid var(--success);
+    background: var(--success-bg);
+}
+
+.result-card h2 {
+    color: var(--success);
+    font-size: 1.25rem;
+}
+
+.result-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+/* Definition list used to show the submitted values */
+.result-list {
+    display: grid;
+    grid-template-columns: 140px 1fr;   /* label column + value column */
+    gap: 8px 14px;
+    background: #ffffff;
+    border: 1px solid #cfe6d8;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.result-list dt {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.result-list dd {
+    /* SECURITY: this area is filled ONLY via textContent from JS,
+       so any HTML typed by the user appears as literal text. */
+    word-break: break-word;    /* long unbroken strings wrap safely */
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN — small screens (mobile phones)
+   ============================================================ */
+@media (max-width: 560px) {
+    .site-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .site-header {
+        padding: 26px 14px;
+    }
+
+    .intro-card,
+    .form-card,
+    .result-card {
+        padding: 18px 16px;
+    }
+
+    /* Stack the label above the value instead of two columns */
+    .result-list {
+        grid-template-columns: 1fr;
+    }
+
+    .result-list dt {
+        margin-top: 4px;
+    }
+
+    /* Buttons become full width for easier tapping */
+    .btn {
+        width: 100%;
+    }
+
+    .char-counter {
+        margin-top: 2px;
+    }
+}
